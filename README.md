@@ -34,7 +34,7 @@ A modern, customizable, and installable IPL (Indian Premier League) Auction web 
 4. Go to **Settings → Pages**.
 5. Under **Source**, pick `main` branch, `/ (root)`, then **Save**.
 6. Your site will be deployed at:  
-   `https://YOUR_USERNAME.github.io/YOUR_REPOSITORY_NAME/`
+   `https://SomuBhaiOfficial.github.io/ipl-auction/`
 
 ---
 
