@@ -26,18 +26,6 @@ A modern, customizable, and installable IPL (Indian Premier League) Auction web 
 
 ---
 
-## 🖥️ Deploy to GitHub Pages
-
-1. Prepare all files: `index.html`, `style.css`, `app.js`, `manifest.json`, `service-worker.js`, icons, etc.
-2. On GitHub, create a **new repository** (public).
-3. Upload all your files to the repo’s root.
-4. Go to **Settings → Pages**.
-5. Under **Source**, pick `main` branch, `/ (root)`, then **Save**.
-6. Your site will be deployed at:  
-   `https://SomuBhaiOfficial.github.io/ipl-auction/`
-
----
-
 ## 🛠️ Development
 
 Clone this repo and simply open `index.html` in your browser for local testing, or use a local server for Service Worker/PWA:
