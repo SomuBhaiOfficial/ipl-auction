@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Auction 2025</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#19388A">
+
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="cricket-ball"></div>
+        <div class="cricket-bat"></div>
+        <div class="wickets"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="main-title">
+                    <span class="ipl-text">IPL</span>
+                    <span class="auction-text">AUCTION</span>
+                    <span class="year">2025</span>
+                </h1>
+                <div class="session-indicator">
+                    <span id="sessionStatus">New Session</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Team Selection Area -->
+        <section class="team-selection">
+            <div class="team-buttons">
+                <button id="selectTeamBtn" class="btn btn--primary team-btn">
+                    <span class="btn-icon">🏏</span>
+                    Select Cricket Team
+                </button>
+                <button id="customTeamBtn" class="btn btn--secondary team-btn">
+                    <span class="btn-icon">✨</span>
+                    Make Your Custom Team
+                </button>
+            </div>
+            
+            <div id="teamSelector" class="team-selector hidden">
+                <select id="iplTeamSelect" class="form-control team-dropdown">
+                    <option value="">Choose your IPL Team</option>
+                </select>
+            </div>
+            
+            <div id="customTeamInput" class="custom-team-input hidden">
+                <input type="text" id="customTeamName" class="form-control" placeholder="Enter your team name" maxlength="30">
+                <button id="confirmCustomTeam" class="btn btn--primary">Confirm Team</button>
+            </div>
+
+            <div id="selectedTeam" class="selected-team hidden">
+                <h3 id="teamName"></h3>
+                <div class="budget-display">
+                    <span class="budget-label">Total Budget:</span>
+                    <span id="totalBudget" class="budget-amount">₹120.00 Cr</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <div class="control-buttons">
+                <button id="maxPlayersBtn" class="control-btn" data-tooltip="Shows current squad composition">
+                    <span class="control-icon">👥</span>
+                    <span class="control-text">Squad</span>
+                    <span id="squadCount" class="control-count">0/25</span>
+                </button>
+                
+                <button id="rtmBtn" class="control-btn" data-tooltip="Right to Match cards available">
+                    <span class="control-icon">🎯</span>
+                    <span class="control-text">RTM Cards</span>
+                    <span id="rtmCount" class="control-count">6</span>
+                </button>
+                
+                <button id="uncappedBtn" class="control-btn filter-btn" data-tooltip="Filter uncapped players">
+                    <span class="control-icon">🌟</span>
+                    <span class="control-text">Uncapped</span>
+                    <span id="uncappedCount" class="control-count">0</span>
+                </button>
+                
+                <button id="cappedBtn" class="control-btn filter-btn" data-tooltip="Filter capped players">
+                    <span class="control-icon">⭐</span>
+                    <span class="control-text">Capped</span>
+                    <span id="cappedCount" class="control-count">0</span>
+                </button>
+                
+                <button id="budgetBtn" class="control-btn" data-tooltip="Budget breakdown and remaining funds">
+                    <span class="control-icon">💰</span>
+                    <span class="control-text">Budget</span>
+                    <span id="remainingBudget" class="control-count">₹120Cr</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Player Auction Section -->
+            <section class="auction-section">
+                <div class="player-card" id="playerCard">
+                    <div class="player-header">
+                        <button id="prevPlayer" class="nav-btn prev-btn" disabled>‹</button>
+                        <div class="player-info">
+                            <h2 id="playerName" contenteditable="false">Select a team first</h2>
+                            <div class="player-details">
+                                <span id="playerCategory" class="player-category">-</span>
+                                <span id="playerNationality" class="player-nationality">-</span>
+                                <span id="playerRole" class="player-role">-</span>
+                            </div>
+                        </div>
+                        <button id="nextPlayer" class="nav-btn next-btn" disabled>›</button>
+                    </div>
+                    
+                    <div class="pricing-section">
+                        <div class="base-price">
+                            <label>Base Price:</label>
+                            <span id="basePrice" contenteditable="false">-</span>
+                        </div>
+                        <div class="current-bid">
+                            <label>Current Bid:</label>
+                            <span id="currentBid">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bidding-controls">
+                        <button id="increaseBid" class="btn btn--primary bid-btn" disabled>
+                            Increase Bid (+₹20L)
+                        </button>
+                        <button id="buyPlayer" class="btn btn--success buy-btn" disabled>
+                            Buy Player
+                        </button>
+                        <button id="skipPlayer" class="btn btn--outline skip-btn" disabled>
+                            Skip Player
+                        </button>
+                    </div>
+                </div>
+
+                <div class="player-management">
+                    <button id="addPlayerBtn" class="btn btn--secondary">Add New Player</button>
+                    <button id="removePlayerBtn" class="btn btn--outline">Remove Player</button>
+                    <button id="editModeBtn" class="btn btn--outline">Edit Mode</button>
+                </div>
+            </section>
+
+            <!-- Purchased Players Section -->
+            <section class="purchased-section">
+                <div class="purchased-header">
+                    <h3>Purchased Players</h3>
+                    <div class="quick-stats">
+                        <span id="playersCount">0 players</span>
+                        <span id="totalSpent">₹0 Cr spent</span>
+                    </div>
+                </div>
+                <div id="purchasedList" class="purchased-list">
+                    <p class="empty-state">No players purchased yet</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Action Bar -->
+        <section class="action-bar">
+            <div class="session-controls">
+                <button id="saveSession" class="btn btn--outline">💾 Save Session</button>
+                <button id="loadSession" class="btn btn--outline">📂 Load Session</button>
+                <button id="newAuction" class="btn btn--outline">🆕 New Auction</button>
+            </div>
+            
+            <div class="export-controls">
+                <button id="exportExcel" class="btn btn--primary">📊 Export Excel</button>
+                <button id="exportPDF" class="btn btn--primary">📄 Export PDF</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Player Modal -->
+    <div id="addPlayerModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Player</h3>
+                <button class="modal-close" onclick="closeModal('addPlayerModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Player Name</label>
+                    <input type="text" id="newPlayerName" class="form-control" placeholder="Enter player name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Base Price (₹ Crores)</label>
+                    <input type="number" id="newPlayerPrice" class="form-control" step="0.1" min="0.3" placeholder="3.0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select id="newPlayerCategory" class="form-control">
+                        <option value="Capped">Capped</option>
+                        <option value="Uncapped">Uncapped</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nationality</label>
+                    <select id="newPlayerNationality" class="form-control">
+                        <option value="Indian">Indian</option>
+                        <option value="Australian">Australian</option>
+                        <option value="English">English</option>
+                        <option value="South African">South African</option>
+                        <option value="West Indian">West Indian</option>
+                        <option value="Sri Lankan">Sri Lankan</option>
+                        <option value="Afghan">Afghan</option>
+                        <option value="Bangladeshi">Bangladeshi</option>
+                        <option value="New Zealand">New Zealand</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Role</label>
+                    <select id="newPlayerRole" class="form-control">
+                        <option value="Batsman">Batsman</option>
+                        <option value="Bowler">Bowler</option>
+                        <option value="All-rounder">All-rounder</option>
+                        <option value="Wicket-keeper">Wicket-keeper</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--outline" onclick="closeModal('addPlayerModal')">Cancel</button>
+                <button type="button" id="confirmAddPlayer" class="btn btn--primary">Add Player</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip hidden"></div>
+
+    <!-- Success Messages -->
+    <div id="successMessage" class="success-message hidden"></div>
+
+    <script src="app.js"></script>
+   
+
+</body>
+</html>
